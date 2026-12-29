@@ -1,0 +1,9 @@
+build/
+ROM/*.zip
+*:Zone.Identifier
+output/
+__pycache__/
+*.zip
+*.ROM
+roms/*
+!roms/README.txt
