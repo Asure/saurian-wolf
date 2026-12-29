@@ -118,6 +118,8 @@ assembled with `~/Projects/gsplnk/gspa`, placed below the game in Wolf program R
 - Sound tools take `GAME=saurnfrnt` (-> `build/sound/saurnfrnt/`). `rip.py` records the prototype's
   sound ROMs on the `strkforc` driver (same CVSD board). PLBUILD leaves `U5` unused there: build.sh
   pads it.
+- Windows: `build.bat` (root, CRLF) uses the committed `bin/*.exe`; after changing gsplnk or the
+  disassembler, rebuild them with `tools/mkwin.sh` and copy `bin/` back.
 - Windows kit: `tools/mkwin.sh /mnt/d/saurwin` (embeddable Python fetched by `build.bat`; includes
   our DCS ROMs from `build/sound/`, no game ROMs). Windows interop is off in WSL: run it by hand.
 - Output: `output/mk3.zip` (Strike Force), `output/saurnfrnt/mk3.zip` (work files stay in `build/`);

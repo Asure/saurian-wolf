@@ -50,10 +50,13 @@ tools/build.py --game saurnfrnt # or name one
 
 ### Windows
 
-`tools/mkwin.sh DEST` (run on Linux with mingw-w64) assembles a folder holding the builder,
-Windows builds of the assembler, linker and disassembler, and `build.bat`. On Windows, copy your
-zips into its `roms` folder and run `build.bat`. The first run downloads a stand-alone Python from
-python.org (checksum pinned); nothing is installed.
+Copy your zips into the `roms` folder and run `build.bat`. The first run downloads a stand-alone
+Python from python.org (checksum pinned); nothing is installed. The sets are written to `output`.
+
+This has not been run on real Windows yet. The programs in `bin/` (assembler, linker,
+disassembler) are built from the sources by `tools/mkwin.sh` on Linux with mingw-w64; their licences
+and the assembler's source are in `bin/licenses/`. `tools/mkwin.sh DEST` also makes a small copy of
+just what Windows needs.
 
 ### Sound
 

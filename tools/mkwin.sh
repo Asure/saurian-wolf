@@ -21,7 +21,7 @@ rm -rf "$DEST/bin/licenses/gsp-modern-src"; mkdir "$DEST/bin/licenses/gsp-modern
 cp -r "$GSP/src" "$GSP/Makefile" "$GSP/README.md" "$DEST/bin/licenses/gsp-modern-src/"
 { echo "dasm34010.exe contains MAME source files (https://github.com/mamedev/mame):"
   head -4 "$MAME/devices/cpu/tms34010/34010dsm.cpp"; echo
-  cat "$MAME/../docs/legal/BSD-3-Clause" 2>/dev/null || true; } > "$DEST/bin/licenses/mame-BSD3.txt"
+  sed "s/<YEAR> <COPYRIGHT HOLDER>/(c) the MAME authors named above/" "$MAME/../docs/legal/BSD-3-Clause" 2>/dev/null || true; } > "$DEST/bin/licenses/mame-BSD3.txt"
 cp "$ROOT"/tools/{build.py,romsets.py,games.py} "$DEST/tools/"
 cp "$ROOT"/tools/dasm34010/{main.cpp,emu.h} "$DEST/tools/dasm34010/"
 cp "$ROOT"/wolf/{port.asm,test.asm,font.inc,equ.inc} "$DEST/wolf/"
@@ -31,6 +31,7 @@ for g in strkforc saurnfrnt; do
 	[ -f "$d/U5.ROM" ] || d=$ROOT/sound/$g
 	[ -f "$d/U5.ROM" ] && mkdir -p "$DEST/sound/$g" && cp "$d"/U{2,3,4,5}.ROM "$DEST/sound/$g/"
 done
-for f in build.bat README.txt; do sed 's/$/\r/' "$ROOT/tools/windows/$f" > "$DEST/$f"; done
+cp "$ROOT/build.bat" "$DEST/"			# already CRLF
+sed 's/$/\r/' "$ROOT/tools/windows/README.txt" > "$DEST/README.txt"
 echo "Put your ROM zips here, then run build.bat in the folder above." | sed 's/$/\r/' > "$DEST/roms/put-your-roms-here.txt"
 echo "$DEST"
