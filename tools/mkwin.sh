@@ -28,6 +28,7 @@ cp "$ROOT"/wolf/{port.asm,test.asm,font.inc,equ.inc} "$DEST/wolf/"
 # our DCS sound ROMs, where they have been built (tools/sound/)
 for g in strkforc saurnfrnt; do
 	d=$ROOT/build/sound/dcs; [ $g = strkforc ] || d=$ROOT/build/sound/$g/dcs
+	[ -f "$d/U5.ROM" ] || d=$ROOT/sound/$g
 	[ -f "$d/U5.ROM" ] && mkdir -p "$DEST/sound/$g" && cp "$d"/U{2,3,4,5}.ROM "$DEST/sound/$g/"
 done
 for f in build.bat README.txt; do sed 's/$/\r/' "$ROOT/tools/windows/$f" > "$DEST/$f"; done

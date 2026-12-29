@@ -3,7 +3,8 @@
 A port of Midway's **Strike Force** (1991) and of its prototype, **Saurian Front** (1990), from the
 Y-unit to the **Wolf unit** board (the one *Mortal Kombat 3* runs on; MAME driver `mk3`).
 
-No game ROMs are in this repository. You supply your own, and the builder patches them.
+No game ROMs are in this repository. You supply your own, and the builder patches them. The
+port's DCS sound ROMs are included, in `sound/`.
 
 ## Status
 
@@ -56,8 +57,8 @@ python.org (checksum pinned); nothing is installed.
 
 ### Sound
 
-The sound ROMs are made from your own game's sound ROMs, and are not in this repository. Without
-them the build keeps Mortal Kombat 3's and plays the wrong sounds.
+The DCS sound ROMs are in `sound/strkforc` and `sound/saurnfrnt`, and the builder uses them; there
+is nothing to do. To make them again from your own game's sound ROMs:
 
 ```
 export GAME=saurnfrnt           # leave unset for Strike Force
@@ -69,7 +70,7 @@ tools/build.py
 
 The compression step uses the DOS DCS tools (`HENRY.EXE`, `PLBUILD.EXE` and friends). They are
 third-party programs and are not included; `tools/sound/build.sh` says where it expects them.
-A Windows kit made on a machine that has built sound ROMs includes those ROMs.
+Freshly made ROMs in `build/sound/` take precedence over `sound/`, and go into the Windows kit.
 
 ## Controls
 
@@ -147,5 +148,6 @@ never end and only the time limit clears them; that happens on the arcade origin
 ## Legal
 
 Strike Force and Saurian Front are the property of their rights holders. This repository holds
-patching tools and original code only. Do not commit or redistribute game ROMs, built ROM sets or
-converted sound ROMs.
+patching tools, original code and the converted DCS sound ROMs, whose audio was recorded from the
+original games. Do not commit game ROMs or built ROM sets, and do not redistribute them or the
+sound ROMs.

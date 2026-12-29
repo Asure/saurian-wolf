@@ -10,7 +10,8 @@ Goal: run the game on a Wolf unit PCB (MAME `mk3` driver), obeying real hardware
 - Check claude-mem first for Wolf porting questions (carn-wolf, narcwolf, smashwolf solved most of them).
 - No autoerase on Wolf: the game must clear/flip pages itself.
 - Inputs, watchdog and sound must work. Only encode sound codes the game really sends.
-- Never commit MK3 ROMs or built ROM images (`build/` and `output/` are ignored).
+- Never commit MK3 ROMs or built ROM images (`build/` and `output/` are ignored). The one exception
+  is our DCS sound ROMs in `sound/<game>/`.
 
 ## Approach: binary patch, not reassembly
 
